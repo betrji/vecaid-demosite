@@ -1,0 +1,10 @@
+/* Reveals start only on entry. Anchors, keyboard navigation, and printing see the full layout. */
+@media screen and (prefers-reduced-motion:no-preference){
+ .v-in-view:not(:focus-within){animation:v-enter .53s cubic-bezier(.22,.68,.26,1) both}
+ @keyframes v-enter{from{opacity:.65;translate:0 11px}to{opacity:1;translate:0 0}}
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .swarm-world,.map{position:relative;isolation:isolate}
+ .swarm-world::after,.map::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .23s ease;background:radial-gradient(175px circle at var(--v-light-x,50%) var(--v-light-y,50%),rgba(188,231,214,.078),rgba(172,183,226,.025) 53%,transparent 100%)}
+ .swarm-world[data-cursor-lit]::after,.map[data-cursor-lit]::after{opacity:1}
+}

@@ -1,0 +1,54 @@
+/* The transport and its current event stay together below the dark graph in both themes. */
+.chamber .replay-now {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 12px;
+  padding:11px 18px 0; border-top:1px solid #343438; background:#141417;
+}
+.replay-now .replay-status {
+  display:inline-flex; flex:none; align-items:center; gap:6px;
+  color:#bdbac0; font-size:11px; font-weight:600; line-height:1.5;
+}
+.replay-now .replay-status::before {
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:#928f97;
+}
+.replay-now[data-playing="true"] .replay-status::before {
+  background:#f4c699; box-shadow:0 0 7px #f4c69965;
+}
+.replay-now .replay-event {
+  flex:1 1 190px; min-width:0; color:#f0ede7; font-size:13px;
+  line-height:1.45; overflow-wrap:anywhere;
+}
+.chamber .replay-now + .replay-controls {
+  border-top:0; background:#141417; padding:6px 18px 10px; gap:10px;
+}
+.chamber .replay-controls #play {
+  display:inline-flex; flex:none; justify-content:center; align-items:center; gap:6px;
+  min-width:76px; min-height:38px; padding:0 9px; white-space:nowrap;
+}
+.replay-controls #play svg { display:block; width:12px; height:12px; flex:none; }
+.replay-controls .play-label { font-size:12px; font-weight:650; line-height:1; }
+.chamber .replay-controls .track { min-width:0; }
+.chamber .replay-controls .track label { white-space:nowrap; }
+.chamber .replay-controls #step {
+  display:block; flex:1 1 auto; min-width:0; width:100%; height:38px; margin:0;
+  accent-color:#f0cfa1; cursor:pointer; touch-action:pan-y;
+}
+.replay-controls #step:active { cursor:grabbing; }
+.chamber .replay-controls output { flex:none; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.chamber .replay-controls .step-btn { flex:none; min-width:36px; min-height:38px; }
+.chamber .replay-controls :is(input,button):focus-visible {
+  outline:2px solid #ffddb4; outline-offset:2px;
+}
+@media(max-width:680px) {
+  .chamber .replay-now { padding:10px 12px 0; }
+  .chamber .replay-now + .replay-controls { padding:4px 12px 8px; gap:6px; }
+}
+@media(pointer:coarse) {
+  .chamber .replay-controls :is(#play,.step-btn,#step) { min-height:44px; }
+  .chamber .replay-controls .step-btn { min-width:44px; }
+}
+@media(max-width:370px) {
+  .chamber .replay-now + .replay-controls { flex-wrap:wrap; }
+  .chamber .replay-controls .track { order:-1; flex-basis:100%; }
+  .chamber .replay-controls output { margin-right:auto; }
+}

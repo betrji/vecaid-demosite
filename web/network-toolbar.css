@@ -1,0 +1,105 @@
+/* Local graph tools, separate from the recording transport beneath. */
+.studio-shell .network-tools {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding:10px clamp(12px,2vw,20px);
+  background:#131316;
+  border-top:1px solid #333237;
+  color:#eeece7;
+  isolation:isolate;
+}
+.network-tools .network-tools-hint {
+  flex:1 1 146px;
+  margin:0;
+  color:#c0bec6;
+  font-size:12px;
+  line-height:1.5;
+  text-wrap:pretty;
+}
+.network-tools .network-tools-hint strong {
+  font-weight:580;
+  color:#f4f1ec;
+}
+.network-tools .network-actions {
+  display:flex;
+  align-items:center;
+  flex:0 1 auto;
+  flex-wrap:wrap;
+  gap:5px;
+  max-width:100%;
+}
+#network-tools button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:34px;
+  padding:6px 10px;
+  border:1px solid #45424b;
+  border-radius:7px;
+  color:#eeede8;
+  background:#201f24;
+  font:550 12px/1.2 var(--vecaid-font),system-ui,sans-serif;
+  white-space:nowrap;
+  touch-action:manipulation;
+}
+#network-tools button [data-icon] {
+  display:inline-grid;
+  place-items:center;
+  width:13px;
+  height:13px;
+  flex:none;
+  color:#cfccd5;
+  font:inherit;
+}
+#network-tools [data-icon] svg {
+  display:block;
+  width:100%;
+  height:100%;
+}
+#network-tools button:focus-visible {
+  outline:2px solid #ffd6ab;
+  outline-offset:2px;
+}
+#network-tools button:active:not(:disabled) { background:#39333a; }
+@media(hover:hover) {
+  #network-tools button:hover:not(:disabled) {
+    border-color:#817887;
+    background:#302d34;
+    color:#fffdf4;
+  }
+}
+@media (max-width:700px) {
+  .studio-shell .network-tools { gap:6px 10px; }
+  .network-tools .network-tools-hint { flex-basis:100%; }
+  #network-tools button { min-height:38px; }
+}
+@media (pointer:coarse) {
+  #network-tools button { min-height:44px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #network-tools button { transition:background-color .17s, border-color .17s, color .17s; }
+}
+.network-tools .network-inspect-link { display:none; }
+@media (min-width:681px) {
+  .studio-shell .instruments > .chamber { align-self:start; }
+}
+@media (max-width:680px) {
+  .network-tools .network-inspect-link {
+    display:inline-block;
+    margin-inline-start:.55em;
+    padding:3px 0;
+    color:#e6dccb;
+    font-weight:560;
+    text-decoration:underline;
+    text-decoration-color:#887e75;
+    text-underline-offset:3px;
+  }
+  .network-tools .network-inspect-link:focus-visible {
+    outline:2px solid #ffd6ab;
+    outline-offset:2px;
+  }
+}

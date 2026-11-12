@@ -1,0 +1,95 @@
+/* Founder Tools • light reading surfaces, one dark demonstration stage. */
+body.studio-tools{
+  --paper:#f5f5f8;--surface:#fff;--ink:#212226;--muted:#5e626b;--line:#dadce1;--bg:var(--paper);
+  --blue:#a74031;--light:#f9ebe7;--green:#306747;--accent:#fc7056;--textface:var(--editorial-font,"IBM Plex Sans",Arial,sans-serif);
+  color-scheme:light;background:var(--paper);color:var(--ink);font-family:var(--textface)
+}
+.studio-tools :is(h1,h2,h3,.logo,.label,.eyebrow,.number,.step,.metric strong,.brandline,.badge,.tag,.axisbottom,.axisleft){font-family:var(--textface)}
+.studio-tools :is(.logo,.brandline strong){color:var(--ink)}
+.studio-tools .brandmark{border-radius:50%}
+.studio-tools :is(.side,.top){background:var(--paper);border-color:var(--line);box-shadow:none}
+.studio-tools .top{height:66px}
+.studio-tools :is(.label,.brandline,.axisbottom,.axisleft,.eyebrow,.sidebottom,.side .free,.source-note,.bottomnote,.case-list,.muted,.swarm-method){color:var(--muted)}
+.studio-tools .eyebrow,.studio-tools .label{letter-spacing:.10em;font-weight:650}
+.studio-tools .nav{color:#4d515c;font-weight:500}
+.studio-tools .nav.active{color:#1d1e22;background:#e6e7ed;box-shadow:inset 3px 0 #fd765e}
+.studio-tools .side a.nav{border-top:1px solid var(--line);border-radius:0;padding-block:16px}
+.studio-tools .heading{padding:clamp(22px,3vw,42px);gap:18px;background:#0c0c0f;border:1px solid #26262a;border-radius:20px}
+.studio-tools .heading .glass-scene{background:transparent}
+.studio-tools .heading h1{font:520 clamp(36px,4.1vw,67px)/1.02 var(--textface);letter-spacing:-.055em;text-transform:none;margin:14px 0;color:#fcfaf5;text-shadow:none}
+.studio-tools .heading .eyebrow{color:#ffad9f}
+.studio-tools .heading p{color:#cccbd2;line-height:1.55;font-size:15px}
+.studio-tools .heading .hero-secondary{color:#efeff0;background:transparent;border-color:#65656c}
+.studio-tools .heading .motion-switch{background:#17171a;color:#ebe9e2;border-color:#67676a}
+.studio-tools h2{font-weight:550;letter-spacing:-.035em;line-height:1.14}
+.studio-tools h3{font-weight:650;letter-spacing:-.018em}
+.studio-tools button{background:#fff;color:var(--ink);border-color:#c9ccd3}
+.studio-tools :is(.card,.company,.swarm-teaser,.swarm-report){background:var(--surface);border-color:var(--line);box-shadow:0 2px 9px #0e162005}
+.studio-tools .hero{background:#fdfcfa}
+.studio-tools :is(.hero h2,.swarm-banner h2,.swarm-report h2){text-shadow:none}
+.studio-tools :is(.hero p,.swarm-teaser p,.swarm-report .three p,.case-list){color:#575a63}
+.studio-tools :is(.badge,.avatar,.tag,.companyicon,.herofoot span){background:#ededf1;border-color:#d9dbe0;color:#454852}
+.studio-tools .herofoot span{border-radius:99px}
+.studio-tools .status{background:#e5f2e9;color:#2e6345}
+.studio-tools :is(.tabs,.signal,.free,.check,.formula,.bottomnote){border-color:var(--line)}
+.studio-tools .tab,.studio-tools .nav{border-color:transparent;background:transparent}
+.studio-tools .tab{color:var(--muted)}
+.studio-tools .tab.active{color:var(--ink)}.studio-tools .tab.active:after{background:#f16d51;height:2px}
+.studio-tools .sample-choice{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.studio-tools .sample-choice small{color:var(--muted)}
+.studio-tools :is(.sample-choice[aria-pressed=true],.scenarioopts button.active){background:#fff4ef;border-color:#bb7464;color:#622b22}
+.studio-tools .swarm-teaser{padding:18px 22px;border-radius:14px}
+.studio-tools :is(.primary,.action,.swarm-teaser button){color:#fff;background:#212226;border-color:#212226;box-shadow:none}
+.studio-tools :is(.metric,.swarm-world){box-shadow:none}
+.studio-tools .metric{background:#f3f3f6;border-color:var(--line)}
+.studio-tools :is(.number,.metric strong){color:var(--ink);font-weight:550;letter-spacing:-.035em}
+.studio-tools .step{color:#a24737}
+.studio-tools .notice{background:#fff3e8;border-color:#efdbc9;color:#70452b}
+.studio-tools .evidence{border-color:#bb8a7e}
+.studio-tools :is(.source-link,.action .arrow){color:#a23a29}
+.studio-tools .source-link{text-decoration-color:#bd8a81}
+.studio-tools .fact-label{color:#366749}
+.studio-tools input:not([type=range]):not([type=checkbox]),.studio-tools textarea,.studio-tools select{background:#fff;border-color:#bfc3cb;color:var(--ink);color-scheme:light}
+.studio-tools :is(input,textarea)::placeholder{color:#626671}
+.studio-tools .check input,.studio-tools input[type=range]{accent-color:#a44432}
+.studio-tools .check p[style]{color:#396747!important}
+.studio-tools .map{border-color:#acafb8;background:linear-gradient(90deg,transparent 49.7%,#dcdde5 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#dcdde5 50%,transparent 50.3%)}
+.studio-tools .point{color:#515763}.studio-tools .point:before{background:#8b91a0}
+.studio-tools .point.you{color:#a34637}.studio-tools .point.you:before{background:#e9694d;box-shadow:0 0 0 6px #f76c4c24}
+.studio-tools .swarm-world,.studio-tools .swarm-feed:not(:has(.swarm-empty)){color:#efeff1;color-scheme:dark;background:#15151a;border-color:#313137}
+.studio-tools .swarm-world{--muted:#c1c1c9;--line:#39393f}
+.studio-tools .swarm-world :is(h2,h3,.label,.eyebrow,.source-note,.muted,.tag){color:#d4d4dc}
+.studio-tools .swarm-world .tag{background:#29292f;border-color:#404047}
+.studio-tools .swarm-world button{background:#222228;color:#e9e9ef;border-color:#5c5c64}
+.studio-tools .swarm-world button[aria-pressed=true]{background:#37363c;color:#fff;border-color:var(--role,#e2d5bb)}
+.studio-tools .swarm-stages li{color:#595d69;border-color:#d9dbe2}.studio-tools .swarm-stages span{color:#6d7180}.studio-tools .swarm-stages .ready{color:#24252a;border-color:#ee795e}
+.studio-tools .swarm-feed{scrollbar-color:#b5b6c0 transparent}.studio-tools .swarm-feed:not(:has(.swarm-empty)){background:transparent}
+.studio-tools .swarm-message{background:#26262d;color:#f7f7f9;border-color:#393941;border-left-color:var(--role)}
+.studio-tools .swarm-message p{color:#ededf2}.studio-tools .swarm-message span{color:#b8b9c5}
+.studio-tools .swarm-empty{color:#666975}.studio-tools .swarm-empty h3{color:#272830}.studio-tools .swarm-empty>span{color:#aa4f3d}
+.studio-tools .swarm-method summary{color:#3e4050}
+.studio-tools .swarm-console progress::-webkit-progress-bar{background:#e7e7ec}
+.studio-tools .swarm-console progress::-webkit-progress-value{background:#cb604a}
+.studio-tools .swarm-console progress::-moz-progress-bar{background:#cb604a}
+.studio-tools dialog{background:white;color:var(--ink);border-color:#d9dce3;box-shadow:0 22px 84px #10101b40}
+.studio-tools dialog::backdrop{background:#16182178;backdrop-filter:blur(3px)}
+.studio-tools .toast{color:#fff;background:#25262a;box-shadow:0 4px 16px #10101a26}
+.studio-tools :is(button,a,input,textarea,select,summary):focus-visible{outline:2px solid #aa4631;outline-offset:3px}
+.studio-tools .heading :focus-visible,.studio-tools .swarm-world :focus-visible{outline-color:#ffd0bf}
+@media(hover:hover){
+ .studio-tools button:hover:not(:disabled){background:#eeeef1;border-color:#aeb0b9;color:var(--ink)}
+ .studio-tools .nav:hover:not(.active),.studio-tools .tab:hover:not(.active){background:#ebebf0;color:#202126}
+ .studio-tools .sample-choice:hover:not([aria-pressed=true]){background:#fff;border-color:#a5a8b0;color:var(--ink)}
+ .studio-tools :is(.primary,.action,.swarm-teaser button):hover{background:#37383f;color:white;border-color:#37383f}
+ .studio-tools .swarm-world button:hover{background:#39393e;color:#fff}
+ .studio-tools .heading button.hero-secondary:hover{background:#242429;color:#fff}
+ .studio-tools .heading button.motion-switch:hover{background:#25252a;color:#fff}
+}
+@media(max-width:650px){
+ .studio-tools .heading{grid-template-columns:minmax(0,1fr);gap:0;padding:20px}
+ .studio-tools .heading .glass-scene{grid-row:1;height:114px}.studio-tools .heading .glass-art{width:155px}
+ .studio-tools .heading .intro{max-width:none}.studio-tools .heading p{max-width:100%}
+ .studio-tools .heading h1{font-size:37px}.studio-tools .heading h1 br{display:none}
+ .studio-tools .top{height:52px}.studio-tools .swarm-teaser{padding:16px}
+}
+.studio-tools .heading .glass-scene{background:#0c0c0f}

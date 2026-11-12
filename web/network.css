@@ -1,0 +1,94 @@
+.vn{display:block;width:100%;height:auto;overflow:visible;background:radial-gradient(ellipse at 50% 50%,#1a161a 0%,#0d0c0d 42%,#080808 88%);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.vn-center-type,.vn-index{font-family:"Chakra Petch","IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:1.4px}
+.vn-center-type{font-size:8px;fill:#c9c4b7}
+.vn-hub-aura{fill:#cfb9ae;fill-opacity:.035;stroke:#e5d9bf;stroke-width:.55;stroke-opacity:.3}
+.vn-rim-glint{stroke:#fffce8;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:2 7 5 86}
+.vn-thread{fill:none;stroke:var(--v-tone);stroke-opacity:.28;stroke-width:1}
+.vn-energized .vn-thread{stroke-opacity:.65;stroke-width:1.5}
+.vn-cross{stroke-width:1.4;stroke-opacity:.92}
+.vn-unit{cursor:pointer;outline:none}
+.vn-pulse{fill:var(--v-tone);fill-opacity:0;stroke:var(--v-tone);stroke-opacity:0}
+.vn-ring{fill:var(--v-tone);fill-opacity:.03;stroke:var(--v-tone);stroke-opacity:.3;stroke-width:.8}
+.vn-core{stroke:var(--v-tone);stroke-width:.9;stroke-opacity:.7}
+.vn-orb{fill:var(--v-tone);filter:drop-shadow(0 0 3px var(--v-tone))}
+.vn-index{font-size:7px;fill:var(--v-tone);opacity:.82;letter-spacing:.6px}
+.vn-name{fill:#d2cec6;font-size:12px;letter-spacing:.02em;font-weight:500;paint-order:stroke;stroke:#0e0c0e;stroke-width:3px;stroke-linejoin:round}
+.vn-live .vn-ring,.vn-peer .vn-ring{stroke-opacity:.85}
+.vn-live .vn-pulse{fill-opacity:.05;stroke-opacity:.23}
+.vn-selected .vn-core{stroke-width:1.8;stroke-opacity:1}
+.vn-selected .vn-ring,.vn-unit:focus-visible .vn-ring{stroke:#fff7e8;stroke-opacity:1;stroke-width:1.6}
+.vn-selected .vn-name,.vn-unit:focus .vn-name,.vn-unit:hover .vn-name{fill:#fffbed}
+.vn-unit:hover .vn-pulse,.vn-unit:focus-visible .vn-pulse{fill-opacity:.055;stroke-opacity:.32}
+@media screen and (prefers-reduced-motion:no-preference){
+.vn{animation:vn-arrive .58s ease-out both}
+.vn-rim-glint{animation:vn-glide 6s linear infinite}
+.vn-live .vn-pulse{animation:vn-breathe 2.5s ease-in-out infinite;transform-origin:0 0}
+.vn-ring,.vn-core,.vn-pulse,.vn-name{transition:fill .15s,stroke .15s,fill-opacity .15s,stroke-opacity .15s}
+}
+@keyframes vn-arrive{from{opacity:.55}to{opacity:1}}
+@keyframes vn-breathe{50%{transform:scale(1.10);stroke-opacity:.08;fill-opacity:.02}}
+@keyframes vn-glide{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+
+/* The instrument stays dark in both themes so the spectrum has a stable ground. */
+#network .vn {
+  background:
+    radial-gradient(ellipse at 51% 52%, #262229 0%, #171419 24%, #100f12 52%, #0a0b0d 83%);
+  -webkit-user-select:none;
+  user-select:none;
+}
+.vn .vn-unit { cursor:grab; touch-action:none; -webkit-tap-highlight-color:transparent; }
+.vn .vn-unit.vn-grabbed, .vn .vn-unit:active { cursor:grabbing; }
+.vn .vn-unit .vn-name {
+  fill:#dedbd5;
+  stroke:#111014;
+  stroke-width:3.3px;
+}
+.vn .vn-unit:is(.vn-selected,.vn-grabbed,:focus-visible) .vn-name {
+  fill:#fffdf3;
+  font-weight:650;
+}
+.vn .vn-unit.vn-grabbed .vn-pulse {
+  fill-opacity:.13;
+  stroke-opacity:.9;
+  stroke-width:1.35;
+  animation:none;
+}
+.vn .vn-unit:focus-visible .vn-pulse {
+  fill-opacity:.035;
+  stroke:#ffedcb;
+  stroke-opacity:1;
+  stroke-dasharray:3 3;
+  stroke-width:1.35;
+}
+.vn .vn-unit:is(.vn-grabbed,:focus-visible) .vn-ring {
+  stroke:#fffaf0;
+  stroke-width:1.6;
+  stroke-opacity:1;
+}
+.vn .vn-unit.vn-grabbed .vn-orb {
+  filter:drop-shadow(0 0 4px var(--v-tone));
+}
+.vn .vn-ray:not(.vn-energized) .vn-thread { stroke-opacity:.36; }
+.vn .vn-energized .vn-thread { stroke-opacity:.78; }
+.vn .vn-wave, .vn .vn-film { pointer-events:none; }
+.vn .vn-wave { fill:none; stroke-linecap:round; }
+.vn .vn-film { stroke-linejoin:round; stroke-linecap:round; }
+
+@media (hover:hover) {
+  .vn .vn-unit:hover .vn-ring { stroke-opacity:.96; }
+  .vn .vn-unit:hover .vn-name { fill:#fffdf3; }
+}
+.vn[data-flow="paused"], .vn[data-flow="paused"] :is(.vn-pulse,.vn-rim-glint,.vn-film,.vn-wave) {
+  animation-play-state:paused;
+}
+.vn .vn-ray.vn-energized .vn-film { fill-opacity:.34; }
+
+/* One bright moving point gives the eye a route from speaker to recipient. */
+.vn .vn-live .vn-ring {stroke:var(--v-tone);stroke-width:2.1;stroke-opacity:1;fill-opacity:.085}
+.vn .vn-live .vn-core {stroke:var(--v-tone);stroke-width:1.55;stroke-opacity:1}
+.vn .vn-live .vn-name {fill:#fffdf4;font-weight:650}
+.vn .vn-signal-halo {fill:var(--sender);fill-opacity:.25}
+.vn .vn-signal-bead {fill:var(--sender)}
+.vn .vn-wake {stroke:var(--sender);stroke-width:2.6}
+.vn .vn-arrival {stroke:var(--receiver);stroke-width:1.45}
+.vn .vn-signal {pointer-events:none}

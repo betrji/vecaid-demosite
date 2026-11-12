@@ -1,0 +1,17 @@
+.voice-inquiry{--vi-line:#dcdbe0;--vi-chip:#f5f4f5;--vi-active:#2a292d;--vi-text:#28282c;--vi-soft:#595961;--vi-active-text:#fff;--vi-detail:#f8f7f6;--vi-source:#405766;--vi-accent:#a35a44;color:var(--vi-text);margin:4px 22px 15px;padding-top:14px;border-top:1px solid var(--vi-line)}
+html[data-theme=dark] .voice-inquiry{--vi-line:#393a3f;--vi-chip:#222428;--vi-active:#e5dfd2;--vi-active-text:#232328;--vi-text:#f5f2eb;--vi-soft:#b8b8ba;--vi-detail:#1e2023;--vi-source:#c4dde1;--vi-accent:#e6a78c}
+.vi-header{display:flex;align-items:baseline;justify-content:space-between;gap:3px 10px;flex-wrap:wrap}
+.voice-inquiry .vi-title{font:600 14px/1.35 var(--vecaid-font,system-ui);letter-spacing:-.02em;margin:0}
+.vi-byline{color:var(--vi-soft);font-size:11px;line-height:1.35;margin:0}
+.vi-prompts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.voice-inquiry .vi-option{font:550 12px/1.1 var(--vecaid-font,system-ui);letter-spacing:-.01em;border:1px solid var(--vi-line);background:var(--vi-chip);color:var(--vi-text);min-height:32px;padding:6px 12px;border-radius:20px;cursor:pointer}
+.voice-inquiry .vi-option:hover{border-color:var(--vi-soft)}
+.voice-inquiry .vi-option[aria-expanded=true]{background:var(--vi-active);border-color:var(--vi-active);color:var(--vi-active-text)}
+.vi-answer{margin-top:10px;border:1px solid var(--vi-line);border-inline-start:2px solid var(--vi-accent);border-radius:8px;background:var(--vi-detail);padding:11px 13px;overflow-wrap:anywhere}
+.vi-answer[hidden]{display:none}
+.vi-origin{color:var(--vi-soft);font-size:10px;line-height:1.4;letter-spacing:.04em;margin:0 0 4px}
+.vi-question{color:var(--vi-text);font:600 14px/1.4 var(--vecaid-font,system-ui);margin:0}
+.vi-reply{font-size:13px;line-height:1.55;color:var(--vi-text);margin:4px 0 0;white-space:pre-line}
+.vi-links a{display:block;width:fit-content;color:var(--vi-source);font-size:12px;line-height:1.45;text-underline-offset:3px;margin-top:6px}
+@media(max-width:850px){.voice-inquiry{margin-inline:16px}}
+@media(pointer:coarse){.voice-inquiry .vi-option{min-height:40px}}

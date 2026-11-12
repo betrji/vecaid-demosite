@@ -1,0 +1,104 @@
+/* The caption shares its hue with the voice that is speaking in the graph. */
+.studio-shell .chamber .replay-now {
+  --speaker: #e2d6b6;
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 11px clamp(14px, 2vw, 22px) 13px;
+  min-block-size: 68px;
+  color: #f6f4ef;
+  background: #161619;
+  border-block-start: 1px solid #37363a;
+}
+.chamber .replay-now::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .72;
+  background: linear-gradient(95deg, color-mix(in srgb, var(--speaker) 12%, transparent), transparent 68%);
+}
+.chamber .replay-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 15px;
+  font-size: 10px;
+  font-weight: 570;
+  line-height: 1.4;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.chamber .replay-kicker .replay-status {
+  font: inherit;
+  color: #c8c6ca;
+}
+.chamber .replay-now[data-playing="true"] .replay-status::before {
+  background: var(--speaker);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--speaker) 56%, transparent);
+}
+.chamber .replay-type {
+  color: #d4d0cc;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid #666168;
+}
+.chamber .replay-line {
+  font: 510 clamp(14px, 1.25vw, 17px)/1.38 var(--vecaid-font), system-ui, sans-serif;
+  letter-spacing: -.014em;
+  overflow-wrap: anywhere;
+}
+.chamber .replay-speaker {
+  color: var(--speaker);
+  font-weight: 650;
+  margin-inline-end: .4em;
+}
+.chamber .replay-line #replay-event { font: inherit; color: inherit; }
+.chamber .replay-timer {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 2px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--speaker) 35%, transparent), var(--speaker));
+}
+@media (prefers-reduced-motion: reduce) {
+  .chamber .replay-timer { visibility: hidden; }
+}
+/* Pinning and following occupy the same inspector, next to its title. */
+.inspector .inspection-state:not([hidden]) {
+  display: flex;
+  gap: 4px 12px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 clamp(16px, 2vw, 22px) 3px;
+  padding: 7px 0;
+  border-block: 1px solid var(--line, #d9dade);
+  color: var(--soft, #55585f);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.inspector .inspection-state[hidden] { display: none; }
+.inspector #inspect-follow {
+  min-height: 30px;
+  padding: 4px 9px;
+  background: transparent;
+  color: var(--ink, #27272b);
+  border: 1px solid var(--line, #d9dade);
+  border-radius: 6px;
+  font: 600 12px/1.3 var(--vecaid-font), system-ui, sans-serif;
+  cursor: pointer;
+}
+.inspector #inspect-follow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) {
+  .inspector #inspect-follow:hover { border-color: currentColor; }
+}
+@media (pointer: coarse) { .inspector #inspect-follow { min-height: 44px; } }
+@media (max-width: 850px) {
+  .studio-shell .chamber .replay-now { min-block-size: 78px; }
+}

@@ -1,0 +1,14 @@
+/* One local variable family for the public entry page and every decision workspace. */
+@font-face{font-family:"Studio Inter";src:url("/welcome-assets/studio-inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root,body.studio-shell,body.studio-tools{
+ --vecaid-font:"Studio Inter",Arial,sans-serif;
+ --vecaid-display:var(--vecaid-font);--editorial-font:var(--vecaid-font);
+ --display:var(--vecaid-font);--textface:var(--vecaid-font)
+}
+body,dialog,button,input,textarea,select,option,summary,.vn,.vn text,.vn-index,.vn-center-type,.vx-bench .vx-close{font-family:var(--vecaid-font)}
+.metric,.number,.step,input[type=number],.currency,.vn-index{font-variant-numeric:tabular-nums}
+/* The size/weight contrast gives the waitlist structure without a second display face. */
+.shell .identity .tag{font-weight:500;letter-spacing:-.025em}
+.shell .signup h1{font-weight:560;line-height:1.07;letter-spacing:-.048em}
+.shell .signup h1>span{font-weight:560}
+.shell .company{font-weight:550}.shell .early,.shell .demo-label{font-weight:600;letter-spacing:.09em}

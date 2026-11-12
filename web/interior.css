@@ -1,0 +1,96 @@
+/* Keep spectrum on selection and the simulation itself; put the analysis on ink. */
+:root {
+  --ink:#f4f2e9; --muted:#b2b3b0; --line:#323433; --bg:#090a0a;
+  --blue:#a6ddd4; --light:#172522; --green:#a8d4ad;
+  --spectrum:linear-gradient(90deg,#ed7669 0%,#edb858 21%,#e6dc73 37%,#75c593 53%,#66cddc 72%,#b49ce7 100%);
+}
+body {background:#090a0a}
+.side {background:#090a0a;border-color:#2a2c2b}
+.top {background:#0c0d0d;border-color:#2c2e2c}
+.logo, .heading h1 {color:#fffdf5}
+.heading p, .hero p {color:#c4c5c2}
+.heading .eyebrow, .swarm-banner .eyebrow {color:#d5cbac}
+.label,.brandline,.axisbottom,.axisleft {color:#a9aba7}
+.sidebottom,.source-note,.bottomnote {color:#a7a9a5}
+.eyebrow {color:#c7d3cc}
+.fact-label {color:#b4dcaa}
+.side .free {color:#d5d9ce}
+.card,.company {background:#121414;border-color:#303331}
+.hero {background:radial-gradient(ellipse at 98% 5%,#20302a 0,transparent 62%),#151817;border-color:#39413b}
+.herofoot span,.tag,.avatar,.badge {background:#202321;color:#d3d7d0}
+.tag,.badge {border-color:#41443f}
+.status {color:#c0e6c1;background:#1c2c24}
+.notice {color:#dbd0ae;border-color:#403c2f;background:#1d1d17}
+.signal,.tabs {border-color:#303331}
+.companyicon {background:#252d2a;color:#e3ece6}
+.metric {background:#1c201e;border:1px solid #333934}
+.metric strong,.number {color:#f4f4e8}
+.evidence {border-color:#88a79b}
+.step {color:#c6b78e}
+input[type=range],.check input {accent-color:#9cd2bb}
+.check input[type=checkbox] {width:17px;height:17px;flex:0 0 17px;padding:0}
+input:not([type=range]):not([type=checkbox]),textarea,select {background:#0e100f;color:#f0f2eb;border-color:#464b46}
+input::placeholder,textarea::placeholder {color:#969d97}
+.source-link {color:#b6e4d5;text-underline-offset:.24em;text-decoration-color:#5b7e72}
+.source-link:hover {text-decoration-color:currentColor}
+.nav, .tab {color:#b5bab5}
+.nav.active {color:#f5f5ea;background:#202722;box-shadow:inset 2px 0 #acd8bd}
+.tab.active:after {background:var(--spectrum)}
+.swarm-console progress::-webkit-progress-value {background:var(--spectrum)}
+.tab.active:after {height:3px}
+.swarm-console progress::-moz-progress-bar {background:var(--spectrum)}
+.sample-choice {background:#101211}
+.sample-choice small {color:#b1b6b2}
+.sample-choice[aria-pressed=true],.scenarioopts button.active,.swarm-questions button[aria-pressed=true] {
+  color:#f0f6ee;background:#19241e;border-color:#91af9b;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible {
+  outline:2px solid #c6eee5;outline-offset:3px
+}
+button:not(:disabled):active {filter:brightness(.89)}
+.heading button:not(.hero-secondary),.primary,.action {
+  color:#101311;background:#eeeede;border-color:#eeeede;
+}
+.heading .hero-secondary {color:#dde2da;background:#151816;border-color:#4b504b}
+.swarm-teaser {background:linear-gradient(105deg,#1b2421,#141716 75%);border-color:#35443d}
+.swarm-teaser p,.swarm-method,.swarm-report .three p,.case-list {color:#b8beb7}
+.swarm-world {background:radial-gradient(ellipse at 50% 30%,#1b2724,transparent 68%),#101313}
+.swarm-world svg>path {stroke-opacity:.37}
+.swarm-report {background:linear-gradient(135deg,#1b211d,#121514 70%)}
+.swarm-stages li {color:#aaaea8;border-color:#373c37}
+.swarm-stages span {color:#bfc5bb;font-variant-numeric:tabular-nums}
+.swarm-stages .ready {color:#ebf1e6;border-color:#a9c5b2}
+.swarm-empty {color:#aeb5ae}
+.swarm-empty>span {color:#b8d4cb}
+.swarm-empty h3 {color:#e4e9df}
+.swarm-message {background:#171b19;border-color:#343b35;border-left-color:var(--role)}
+.swarm-message p {color:#d2d9d1;line-height:1.62;font-size:13px}
+.swarm-message span {color:#a9afa9}
+.swarm-role-buttons button[aria-pressed=true] {background:#1d2420}
+.swarm-node.is-speaking circle:first-child {filter:drop-shadow(0 0 4px #d6efe85c)}
+.map {border-color:#4a514a}
+.point.you {color:#cbeadb}
+.point.you:before {background:#b9e2cb;box-shadow:0 0 0 6px #a4d6bd20}
+dialog {background:#151716;border-color:#4e544e}
+dialog::backdrop {background:rgb(3 5 4 / .77)}
+@media(hover:hover) {
+  .nav:not(.active):hover,.sample-choice:not([aria-pressed=true]):hover,.tab:not(.active):hover {color:#f0f3eb;background:#1b211d}
+  .heading button:not(.hero-secondary):hover,.action:hover,.primary:hover {color:#0c100d;background:#fffef4;border-color:#fffef4}
+  .heading .hero-secondary:hover {background:#222a25;border-color:#9cafa2}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .app button,.app a,dialog button,.app select,.app textarea,.app input {transition:color .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+  .tab.active:after {transform-origin:left;animation:vecaid-line-in .21s ease-out both}
+  .swarm-message:first-child,.toast:not(.hidden),dialog[open] {animation:vecaid-arrive .24s ease-out both}
+  .swarm-node.is-speaking circle:nth-child(2) {transform-box:fill-box;transform-origin:center;animation:vecaid-signal .7s ease-out both}
+}
+@keyframes vecaid-line-in {from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+@keyframes vecaid-arrive {from{opacity:.25;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes vecaid-signal {0%{transform:scale(.9)}42%{transform:scale(1.4)}100%{transform:scale(1)}}
+/* Depth follows the reading order: overlay, interactive panel, then data. */
+.heading h1,.swarm-banner h2,.hero h2,.swarm-report h2{ text-shadow:0 2px 3px #0009,0 5px 18px #0006 }
+.card,.hero,.swarm-teaser,.swarm-report{box-shadow:inset 0 1px 0 #ffffff08,0 2px 5px #0005,0 10px 24px #0004}
+.metric,.swarm-world{box-shadow:inset 0 1px 4px #0005}
+.top{box-shadow:0 3px 10px #0003}
+.action,.primary,.heading button:not(.hero-secondary){box-shadow:0 2px 5px #0008,inset 0 1px 0 #fff5}
+dialog,.toast{box-shadow:0 4px 10px #0009,0 18px 54px #000b}

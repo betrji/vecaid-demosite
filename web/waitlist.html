@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="preload" href="/welcome-assets/chakra-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Join the Vecaid waitlist and explore startup strategy from six perspectives in the interactive Swarm Lab demo.">
+<title>Join the swarm · Vecaid</title>
+<style>
+:root{color-scheme:dark;--paper:#faf7ee;--sub:#c4c1bb;--edge:clamp(24px,5.1vw,96px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--paper);font-family:var(--vecaid-font)}
+.shell{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:clamp(20px,5vh,54px) var(--edge) max(38px,7svh)}
+#ribbon-stage{pointer-events:none;position:absolute;inset:0;z-index:-3;overflow:hidden}
+.mast{border:1.5px solid rgba(250,247,238,.83);border-radius:100px;min-height:clamp(46px,6.4vh,66px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(14px,1.5vw,28px);background:rgba(0,0,0,.17)}
+.company{display:flex;align-items:center;gap:12px;font-weight:550;font-size:clamp(15px,1.55vw,25px);letter-spacing:-.035em}
+.star{width:clamp(23px,2.1vw,32px);height:auto;flex-shrink:0;fill:var(--paper)}
+.early{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:600 10px/1.3 var(--vecaid-font);letter-spacing:.14em;text-transform:uppercase}
+.early::before{content:"";width:6px;height:6px;border-radius:100%;background:var(--paper)}
+main{display:grid;grid-template:1fr auto/minmax(0,1fr) minmax(0,.93fr);gap:12px 30px;align-items:start}
+.identity{grid-area:1/1/2/3;align-self:start;margin-top:clamp(54px,12vh,156px);position:relative;width:max-content;max-width:100%}
+.wordmark{margin:0 0 .06em -.057em;font-weight:700;letter-spacing:-.061em;line-height:.83;font-size:clamp(74px,12.65vw,218px)}
+.tag{margin:15px 0 0;letter-spacing:-.032em;line-height:1.15;font-size:clamp(17px,2.02vw,32px);font-weight:680}
+.signup{position:relative;isolation:isolate;grid-area:2/2/3/3;align-self:end;max-width:590px;width:100%;justify-self:end}
+.signup::before{content:"";position:absolute;inset:-18% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 52% 73%,rgba(0,0,0,.87) 0%,rgba(0,0,0,.67) 47%,transparent 75%)}
+h1{margin:0 0 20px;font-size:clamp(31px,3.55vw,61px);line-height:1.01;letter-spacing:-.043em;font-weight:700;text-wrap:balance;text-shadow:0 1px 16px rgba(0,0,0,.65)}
+h1 span{display:block}
+form{margin:0}
+.screen-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.capture{display:flex;align-items:stretch;gap:5px;background:rgba(10,10,10,.96);border:1px solid rgba(250,247,238,.6);border-radius:100px;padding:5px;width:100%}
+.capture:focus-within{border-color:var(--paper)}
+input,button{font:inherit}
+input{display:block;min-width:0;flex:1;background:none;color:var(--paper);border:0;border-radius:100px;padding:10px 0 10px 15px;font-size:16px;line-height:1.25}
+input::placeholder{color:var(--sub);opacity:1}
+input:focus-visible,button:focus-visible{outline:2px solid #bdf9fa;outline-offset:2px}
+button{border:0;border-radius:100px;display:flex;align-items:center;justify-content:center;gap:11px;background:var(--paper);color:#0a0a0a;font-size:14px;line-height:1.25;font-weight:700;min-height:44px;padding:11px clamp(13px,1.4vw,24px);cursor:pointer;transition:background .18s ease}
+button:hover{background:#e1ddd2}
+button:disabled{cursor:progress;opacity:.82}
+button svg{width:17px;height:17px}
+.note{margin:10px 0 0 5px;color:#d3d0c8;font-size:12px;line-height:1.4;text-shadow:0 1px 7px #000}
+#feedback:not(:empty){background:#0c0c0b;color:#fff8e5;border-left:2px solid #d6aa83;border-radius:2px;padding:7px 10px;font-size:14px;line-height:1.4;margin:8px 0 0}
+.demo-label{grid-area:2/1/3/2;align-self:end;display:flex;align-items:center;gap:9px;font:500 10px/1.5 var(--vecaid-font);letter-spacing:.11em;text-transform:uppercase;color:var(--sub);width:fit-content}
+.demo-label svg{width:19px;height:19px;color:var(--paper)}
+@media(min-width:1800px){.signup{justify-self:center}}
+@media(max-width:700px){
+.shell{min-height:max(610px,100svh);padding:22px var(--edge) max(24px,env(safe-area-inset-bottom));}
+main{grid-template:1fr auto auto / 1fr;gap:0}
+.identity{grid-area:1/1;margin-top:clamp(60px,11svh,115px)}
+.wordmark{font-size:clamp(79px,18.5vw,130px)}
+.tag{font-size:clamp(17px,4vw,24px);margin-top:11px}
+.signup{grid-area:2/1;max-width:100%;justify-self:start}
+.signup::before{inset:-23% -18%;background:radial-gradient(ellipse at 50% 68%,rgba(0,0,0,.94),rgba(0,0,0,.68) 46%,transparent 76%)}
+h1{margin-bottom:18px;font-size:clamp(32px,7.1vw,48px)}
+.demo-label{grid-area:3/1;margin-top:32px;font-size:9px}
+.early{font-size:9px;letter-spacing:.08em}
+}
+@media(max-width:380px){:root{--edge:16px}.mast{gap:6px;padding-inline:11px}.company{gap:7px}.early{font-size:8px}.capture{padding:4px}button{gap:5px;padding-inline:12px}.demo-label{margin-top:20px}}
+@media(max-height:580px) and (min-width:701px){.identity{margin-top:30px}.shell{padding-bottom:20px}main{row-gap:14px}.wordmark{font-size:clamp(70px,10vw,145px)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M6 7l10 20L26 7h-5l-5 12-5-12z' fill='ivory'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/welcome-assets/ribbon.css?v=path-flow1"><script defer src="/welcome-assets/ribbon.js?v=path-flow1"></script>
+<style>
+#ribbon-stage .vecaid-ribbon>img,#ribbon-stage .vecaid-ribbon>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ribbon-stage .vecaid-ribbon{position:absolute;left:50%;top:50%;width:min(84vw,144svh);aspect-ratio:1024/730;transform:translate(-50%,-50%)}
+@media(max-width:700px){#ribbon-stage .vecaid-ribbon{left:51%;top:44%;width:min(132vw,85svh)}}
+.mast-tools{display:flex;align-items:center;gap:clamp(8px,2vw,28px)}#ribbon-motion{background:transparent;color:var(--paper);border:1px solid #9999;border-radius:24px;padding:6px 12px;min-height:32px;font:500 12px/1.2 var(--vecaid-font)}#ribbon-motion[hidden]{display:none}#ribbon-motion:hover{background:#222}@media(max-width:640px){.mast-tools .early{display:none}}
+</style><link rel="stylesheet" href="/welcome-assets/waitlist-type.css?v=precision"><link rel="stylesheet" href="/welcome-assets/landing.css?v=optic1"></head>
+<body>
+<div class="shell">
+<div id="ribbon-stage" aria-hidden="true"><div class="vecaid-ribbon"><img src="/welcome-assets/ribbon-poster.png?v=optic1" alt=""></div></div>
+<header class="mast">
+<div class="company">
+<svg class="star" aria-hidden="true" viewBox="0 0 40 40"><defs><path id="ray" d="M18 1h4v10l-2 3-2-3z"/></defs><g><use href="#ray"/><use href="#ray" transform="rotate(30 20 20)"/><use href="#ray" transform="rotate(60 20 20)"/><use href="#ray" transform="rotate(90 20 20)"/><use href="#ray" transform="rotate(120 20 20)"/><use href="#ray" transform="rotate(150 20 20)"/><use href="#ray" transform="rotate(180 20 20)"/><use href="#ray" transform="rotate(210 20 20)"/><use href="#ray" transform="rotate(240 20 20)"/><use href="#ray" transform="rotate(270 20 20)"/><use href="#ray" transform="rotate(300 20 20)"/><use href="#ray" transform="rotate(330 20 20)"/></g></svg>
+<span>Infinite Holdings Group LLC</span></div>
+<div class="mast-tools"><button id="ribbon-motion" type="button" hidden>Play motion</button><span class="early">Early access</span></div>
+</header>
+<main>
+<div class="identity"><p class="wordmark">VECAID</p><p class="tag">Agentic swarm intelligence for startup strategy.</p></div>
+<section class="signup" aria-labelledby="join-title">
+<h1 id="join-title">Join the waitlist <span>to play with the swarm.</span></h1>
+<form id="waitlist" method="post" action="/api/waitlist">
+<label for="email" class="screen-reader">Email address</label>
+<div class="capture"><input required id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Your email address" aria-describedby="email-note feedback">
+<button type="submit"><span id="button-label">Join waitlist</span><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button></div>
+<p id="email-note" class="note">We’ll save your email to the waitlist and open the demo.</p>
+<div id="feedback" role="status" aria-live="polite"></div>
+</form>
+</section>
+<div class="demo-label"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/></svg>Swarm Lab <span aria-hidden="true">/</span> Interactive demo</div>
+</main>
+</div>
+<script>
+(()=>{
+const form=document.getElementById('waitlist'),email=document.getElementById('email'),feedback=document.getElementById('feedback'),button=form.querySelector('button'),buttonLabel=document.getElementById('button-label');
+email.addEventListener('input',()=>{feedback.textContent='';email.removeAttribute('aria-invalid');email.setCustomValidity('')});
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(button.disabled)return;
+  email.value=email.value.trim();
+  if(!form.reportValidity())return;
+  button.disabled=true;buttonLabel.textContent='Joining…';feedback.textContent='';form.setAttribute('aria-busy','true');
+  try{
+    const res=await fetch('/api/waitlist',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:email.value})});
+    if(!res.ok){
+      if(res.status===400 || res.status===422){email.setAttribute('aria-invalid','true');email.focus();throw Error('Enter a valid email address and try again.')}
+      if(res.status===429)throw Error('Too many attempts. Please wait a moment and try again.');
+      throw Error('We couldn’t save your email. Please try again.');
+    }
+    const result=await res.json();if(result.ok !== true)throw Error('We couldn’t confirm your signup. Please try again.');
+    buttonLabel.textContent='Opening…';feedback.textContent='You’re on the list. Opening the swarm…';location.replace('/swarm');
+  }catch(error){
+    feedback.textContent=error instanceof TypeError?'Connection interrupted. Please check your connection and try again.':error.message;
+    form.removeAttribute('aria-busy');button.disabled=false;buttonLabel.textContent='Join waitlist';
+  }
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+html[data-theme="dark"]{background:#0c0d10;color-scheme:dark}
+html[data-theme="light"]{background:#f5f5fa;color-scheme:light}
+button[data-appearance-switch],.studio-tools .top button[data-appearance-switch]{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;
+ min-height:34px;min-width:34px;flex:none;border:1px solid var(--appearance-edge,#c9cad2);border-radius:100px;
+ background:var(--appearance-fill,#fafafd);color:var(--appearance-text,#373940);font:500 12px/1.1 var(--vecaid-font);cursor:pointer;
+}
+html[data-theme="dark"]{--appearance-edge:#41464e;--appearance-fill:#1b1e24;--appearance-text:#e8e6df}
+[data-appearance-switch] svg{display:none;width:15px;height:15px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="dark"] .sun,html[data-theme="light"] .moon{display:block}
+button[data-appearance-switch]:hover{border-color:currentColor}
+button[data-appearance-switch]:focus-visible{outline:2px solid #e19076;outline-offset:3px}
+@media(max-width:950px){[data-appearance-switch] span{display:none}}
+@media(max-width:550px){.studio-shell .bar{gap:8px}.studio-tools .topright{gap:8px}.studio-tools .topright .avatar{display:none}.studio-tools .top{padding-inline:12px}}
+@media(max-width:420px){.studio-shell .bar{gap:5px}.studio-shell .own-link{padding:4px 6px}.studio-shell .bar nav{gap:7px}.studio-tools .topright .badge{display:none}}

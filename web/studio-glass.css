@@ -1,0 +1,39 @@
+/* Shared optical identity; the existing clockwise film supplies the color. */
+:root{--glass-paper:#faf7ee;--glass-chrome:linear-gradient(98deg,#ffce6b 0%,#fc808e 15%,#b986ff 37%,#6bceff 62%,#91e8b3 84%,#fff1a3 100%)}
+.studio-shell,.studio-tools{background:#030303;color:var(--glass-paper)}
+.studio-shell{--ink:#faf7ee;--soft:#bebbb6;--muted:#a6a5a4;--line:#30302e;--mint:#f0dfb1}
+.studio-shell::before{display:none}
+.studio-shell .masthead{border:0;background:#030303;padding-top:13px}
+.studio-shell .bar{width:min(1352px,92vw);min-height:52px;padding:0 19px;box-sizing:border-box;border:1px solid #484742;border-radius:32px;background:linear-gradient(110deg,#18181680,#060606);gap:24px;box-shadow:0 6px 26px #0009}
+.nav-mark{display:block;object-fit:contain;width:92px;height:auto}
+.studio-shell .mast-divider{background:#44413b}.studio-shell .bar nav a[aria-current=page]:after{bottom:7px;background:var(--glass-chrome)}
+.studio-shell .own-link,.studio-shell .secondary{border-color:#464640;background:#191917;color:#e7e4db}
+.studio-shell .bar nav a,.studio-shell .tools-link{color:#c1bfb9}.studio-shell .bar nav a[aria-current=page]{color:#fffcf4}
+.studio-shell .intro,.studio-tools .heading{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:16px;background:#030303;isolation:isolate}
+.studio-shell .intro{padding:0;margin:8px 0 16px;min-height:224px}.studio-shell .case-copy{padding:16px 0}
+.studio-shell .intro h1,.studio-tools .heading h1{color:var(--glass-paper);text-shadow:0 1px 0 #49453c,0 5px 20px #000}
+.studio-shell .intro h1 .q{color:var(--glass-paper)}.studio-shell .lede{max-width:640px;color:#c3c1bb;line-height:1.48}.studio-shell .lede b{color:#f5f1e8}
+.studio-shell .intro-action{display:flex;align-items:center;text-align:left;gap:12px;flex-wrap:wrap;margin-top:16px}.studio-shell .intro-action>span{margin:0}.studio-shell .kicker,.studio-shell .kicker #case-mark{color:#d9ccaf}
+.studio-shell .kicker i,.studio-shell .mode i{background:#ffdea0;box-shadow:0 0 9px #ffcd7c55}
+.studio-shell .primary,.studio-tools .heading button:not(.hero-secondary):not(.motion-switch){background:#f6f3e9;color:#171614;border-color:#eeeadf;border-radius:24px}
+.studio-shell .primary{position:relative;isolation:isolate;padding:10px 17px;overflow:hidden}.studio-shell .primary:hover{background:#fffdf3}
+.glass-scene{position:relative;display:grid;place-items:center;min-width:0;align-self:stretch;background:#030303;isolation:isolate;overflow:hidden}
+.glass-art{position:relative;aspect-ratio:1920/1372;width:min(100%,405px);max-width:100%;pointer-events:none;mix-blend-mode:screen}
+.glass-art .vecaid-ribbon{position:absolute;inset:0;aspect-ratio:auto}.glass-art .vecaid-ribbon>img,.glass-art .vecaid-ribbon>video{object-fit:contain}
+.glass-art>.cover-wordmark{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:57%;height:auto;pointer-events:none}
+.glass-scene .motion-switch,.studio-tools .heading .motion-switch{position:absolute;bottom:8px;right:9px;z-index:1;display:inline-flex;align-items:center;gap:5px;margin:0;padding:4px 9px;min-height:26px;line-height:1.2;font:500 11px/1.2 var(--vecaid-font),Arial,sans-serif;color:#cac8c2;border:1px solid #44423d;border-radius:18px;background:#0d0d0ddd;cursor:pointer}
+.glass-scene .motion-switch[hidden]{display:none}.glass-scene .motion-switch:hover{color:#fff;border-color:#99978c}
+.studio-shell .panel,.studio-shell .brief-card,.studio-shell #branch-result,.studio-shell dialog{background:linear-gradient(130deg,#191918,#0c0c0c 70%);border-color:#363532;box-shadow:0 8px 26px #0006,inset 0 1px 0 #ffffff0a}
+.studio-shell .panel-head,.studio-shell .replay-controls{border-color:#343432}
+.studio-shell .chamber{background:#0b0b0b}.studio-shell .overline,.studio-shell .hint{color:#aba89e}.studio-shell .v-role,.studio-shell .v-body,.studio-shell .brief-card p,.studio-shell .brief-card li{color:#c4c3be}
+.studio-shell .mode{color:#e6d9b8;background:#211e17;border-color:#514b3a}
+.studio-shell .trail-row:hover,.studio-shell .trail-row.current{background:#242423}.studio-shell .trail-row{border-color:#292929}
+.studio-shell .replay-controls button,.studio-shell .text-button,.studio-shell .filter select{background:#201f1d;border-color:#494741}.studio-shell .replay-controls #play{background:#f0ebdc;color:#171614;border-color:#e0d7c1}
+.studio-shell .track input{accent-color:#e9dcb8}.studio-shell footer{color:#96948b}
+#network{position:relative;isolation:isolate}#network::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(165px at var(--lx,50%) var(--ly,50%),#e3e6dd0c,#b58ce704 70%,transparent)}#network[data-lit]::after{opacity:1}
+.studio-tools .heading{min-height:0;margin-block:6px 20px;padding:0;overflow:hidden}.studio-tools .heading .intro{max-width:100%;z-index:1}.studio-tools .glass-art{width:min(100%,400px)}
+.studio-tools .side,.studio-tools .top{background:#090909}.studio-tools .card,.studio-tools .swarm-teaser,.studio-tools .swarm-report{background:linear-gradient(125deg,#191918,#101010 80%);border-color:#383733}.studio-tools .nav.active{box-shadow:inset 2px 0 #e3d2a7}
+@media(prefers-reduced-motion:no-preference){.glass-art{animation:optic-arrive .7s cubic-bezier(.2,.7,.3,1) both}@keyframes optic-arrive{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}.studio-shell .primary:after{content:"";position:absolute;inset:-40% auto -40% -26%;width:24%;transform:skewX(-20deg);opacity:0;background:linear-gradient(90deg,transparent,#fff,transparent);pointer-events:none}.studio-shell .primary:hover:after,.studio-shell .primary:focus-visible:after{animation:optic-sweep .55s ease-out}@keyframes optic-sweep{0%{left:-26%;opacity:.5}100%{left:110%;opacity:0}}.v-reveal{animation:optic-lift .38s ease-out}@keyframes optic-lift{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:none}}}
+@media(max-width:920px){.studio-shell .intro{grid-template-columns:minmax(0,1.25fr) minmax(220px,1fr)}.studio-shell .bar{width:94vw}}
+@media(max-width:680px){.studio-shell .masthead{padding-top:7px}.studio-shell .bar{padding:7px 12px;min-height:43px;border-radius:15px;gap:9px}.studio-shell .nav-mark{width:62px}.studio-shell .bar nav a[aria-current=page]:after{bottom:-1px}.studio-shell .intro{grid-template-columns:1fr;gap:0;margin:8px 0 15px}.studio-shell .case-copy{padding:2px 0 8px}.studio-shell .glass-scene{grid-row:1;height:clamp(108px,28vw,155px);margin-bottom:4px}.studio-shell .glass-art{height:100%;width:auto;aspect-ratio:1920/1372}.studio-shell .intro h1{font-size:clamp(34px,8vw,44px)}.studio-shell .intro-action{margin-top:10px}.studio-shell .glass-scene .motion-switch{bottom:5px;right:0}.studio-tools .heading{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px}.studio-tools .heading h1{font-size:clamp(25px,6vw,40px)}.studio-tools .glass-scene .motion-switch{right:2px;bottom:0}}
+@media(max-width:390px){.studio-shell .bar{gap:7px}.studio-shell .nav-mark{width:49px}.studio-shell .own-link{font-size:11px}.studio-shell .glass-scene{height:100px}}

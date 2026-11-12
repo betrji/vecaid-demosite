@@ -1,0 +1,27 @@
+# Generated output and dependencies
+dist/
+node_modules/
+
+# Local preview and databases
+.preview/
+.wrangler/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Editor/OS artifacts
+.DS_Store
+Thumbs.db
+*.log
